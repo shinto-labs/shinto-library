@@ -1,6 +1,6 @@
 [project]
 name = "shinto"
-version = "1.5.11"
+version = "1.5.12"
 description = "Shinto Labs python library"
 authors = [
     {name = "Aron Hemmes", email = "aron@shintolabs.nl"},
