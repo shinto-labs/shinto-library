@@ -28,6 +28,8 @@ Helpers:
   sum_num(rows, key) — sum of numeric key values across rows (0 if none)
   sum_num_if(rows, sum_key, filter_key, filter_value) — sum sum_key where filter_key == filter_value
   has_polygon_geometry(geo) — Polygon/MultiPolygon with non-empty coordinates
+  geometries_ogc_valid(geo) — all Polygon/MultiPolygon parts are OGC-valid (Shapely)
+  geometries_ogc_invalid_reason(geo) — first Dutch OGC invalid reason, or None
 
 Expressions are compiled (ast.parse + safety validate) once per unique string and
 cached for the process lifetime. Call clear_expression_cache() from tests if needed.
@@ -39,6 +41,13 @@ import ast
 import logging
 import operator
 from typing import Any, Callable
+
+from shinto.qc.ogc_validity import (
+    geometries_ogc_invalid_reason as _geometries_ogc_invalid_reason,
+)
+from shinto.qc.ogc_validity import (
+    geometries_ogc_valid as _geometries_ogc_valid,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -328,6 +337,8 @@ HELPERS: dict[str, Callable[..., Any]] = {
     "sum_num": _sum_num,
     "sum_num_if": _sum_num_if,
     "has_polygon_geometry": _has_polygon_geometry,
+    "geometries_ogc_valid": _geometries_ogc_valid,
+    "geometries_ogc_invalid_reason": _geometries_ogc_invalid_reason,
 }
 
 
